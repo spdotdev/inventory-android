@@ -37,7 +37,13 @@ ktlint {
 
 android {
     namespace = "dev.scuttle.inventory"
-    compileSdk = 37
+    // 37.1: the Compose 1.13 libraries (compose-bom 2026.11.01) refuse to build against 37.0.
+    compileSdk {
+        version =
+            release(37) {
+                minorApiLevel = 1
+            }
+    }
 
     defaultConfig {
         applicationId = "dev.scuttle.inventory"
@@ -116,7 +122,7 @@ kotlin {
 }
 
 dependencies {
-    val composeBom = platform("androidx.compose:compose-bom:2026.09.00")
+    val composeBom = platform("androidx.compose:compose-bom:2026.11.01")
     implementation(composeBom)
 
     implementation("androidx.core:core-ktx:1.19.1")
@@ -139,9 +145,9 @@ dependencies {
 
     // Networking
     implementation("com.squareup.retrofit2:retrofit:3.0.0")
-    implementation("com.squareup.okhttp3:okhttp:5.5.0")
-    implementation("com.squareup.okhttp3:logging-interceptor:5.5.0")
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.12.0")
+    implementation("com.squareup.okhttp3:okhttp:5.5.1")
+    implementation("com.squareup.okhttp3:logging-interceptor:5.5.1")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
     implementation("com.squareup.retrofit2:converter-kotlinx-serialization:3.0.0")
 
     // Secure token storage
@@ -155,9 +161,9 @@ dependencies {
     implementation("com.google.android.libraries.identity.googleid:googleid:1.2.1")
 
     // Barcode scanning (Phase 2): CameraX preview + ML Kit on-device barcode model
-    implementation("androidx.camera:camera-camera2:1.6.1")
-    implementation("androidx.camera:camera-lifecycle:1.6.1")
-    implementation("androidx.camera:camera-view:1.6.1")
+    implementation("androidx.camera:camera-camera2:1.7.0")
+    implementation("androidx.camera:camera-lifecycle:1.7.0")
+    implementation("androidx.camera:camera-view:1.7.0")
     implementation("com.google.mlkit:barcode-scanning:17.3.0")
 
     // Live updates (Q-3): Reverb speaks the Pusher protocol, so the stock
@@ -188,8 +194,8 @@ dependencies {
     androidTestImplementation("androidx.test:rules:1.7.0")
     androidTestImplementation("com.google.dagger:hilt-android-testing:2.60.1")
     kspAndroidTest("com.google.dagger:hilt-android-compiler:2.60.1")
-    androidTestImplementation("com.squareup.okhttp3:mockwebserver:5.5.0")
-    testImplementation("com.squareup.okhttp3:mockwebserver:5.5.0")
+    androidTestImplementation("com.squareup.okhttp3:mockwebserver:5.5.1")
+    testImplementation("com.squareup.okhttp3:mockwebserver:5.5.1")
 }
 
 tasks.withType<Test>().configureEach {
