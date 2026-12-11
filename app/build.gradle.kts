@@ -37,7 +37,13 @@ ktlint {
 
 android {
     namespace = "dev.scuttle.inventory"
-    compileSdk = 37
+    // 37.1: the Compose 1.13 libraries (compose-bom 2026.11.01) refuse to build against 37.0.
+    compileSdk {
+        version =
+            release(37) {
+                minorApiLevel = 1
+            }
+    }
 
     defaultConfig {
         applicationId = "dev.scuttle.inventory"
