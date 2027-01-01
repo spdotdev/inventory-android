@@ -1,10 +1,10 @@
 // Top-level build file. Plugin versions are declared here and applied per-module.
 plugins {
     id("com.android.application") version "9.5.3" apply false
-    id("org.jetbrains.kotlin.plugin.compose") version "2.4.21" apply false
-    id("org.jetbrains.kotlin.plugin.serialization") version "2.4.21" apply false
-    id("com.google.devtools.ksp") version "2.3.14" apply false
-    id("com.google.dagger.hilt.android") version "2.60.1" apply false
+    id("org.jetbrains.kotlin.plugin.compose") version "2.5.0" apply false
+    id("org.jetbrains.kotlin.plugin.serialization") version "2.5.0" apply false
+    id("com.google.devtools.ksp") version "2.3.16" apply false
+    id("com.google.dagger.hilt.android") version "2.61" apply false
     // Style gates (ROADMAP W19). Both run against committed baselines so they gate
     // new violations without requiring a big-bang cleanup of existing code.
     id("io.gitlab.arturbosch.detekt") version "1.23.8" apply false
